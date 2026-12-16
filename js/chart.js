@@ -14,7 +14,7 @@ export function chartSVG(readings) {
   const end = rs.at(-1);
   const svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de la presión; los valores están en la lista de mediciones">
 ${grid}<text x="${L}" y="${H - 6}">${day(t0)}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${day(end.at)}</text>
-<path class="l1" d="${line('sys')}"/><path class="l2" d="${line('dia')}"/><g class="marks"></g>
+<path class="band" d="${line('sys')}${[...rs].reverse().map(r => `L${x(r.at).toFixed(1)} ${y(r.dia).toFixed(1)}`).join('')}Z"/><path class="l1" d="${line('sys')}"/><path class="l2" d="${line('dia')}"/><g class="marks"></g>
 <text class="val" x="${W - R + 9}" y="${y(end.sys) + 4}">${end.sys}</text><text class="val" x="${W - R + 9}" y="${y(end.dia) + 4}">${end.dia}</text></svg>`;
   return { svg, rs, x, y };
 }
